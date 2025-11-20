@@ -28,7 +28,7 @@ ul > li{
     text-align: right;
 }
 
-.delete-btn{
+.deleteBtn, .toggleRead{
     cursor: pointer;
     padding: 4px 8px;
     float: right;

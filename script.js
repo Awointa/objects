@@ -54,7 +54,8 @@ function renderLibrary(){
             <div>Author: ${book.author}</div>
             <div>Pages: ${book.pages}</div>
             <div>Read: ${book.read}</div>
-            <button class="deleteBtn">delete</button>`;
+            <button class="deleteBtn">Delete</button>
+            <button class="toggleRead">Toggle Read</button>`;
 
         bookList.appendChild(li);            
 
@@ -62,6 +63,12 @@ function renderLibrary(){
         deleteBtn.addEventListener("click", () => {
             deleteBook(book.id);
         });
+
+        const toggleBtn = li.querySelector('.toggleRead')
+        toggleBtn.addEventListener("click", ()=>{
+            book.toggleRead();
+            renderLibrary();
+        })
     });
 }  
 
@@ -70,7 +77,7 @@ submitButton.addEventListener("submit", (e)=>{
     const authur = document.querySelector('#authur').value;
     const title = document.querySelector('#title').value;
     const pages = document.querySelector('#pages').value;
-    const read = document.querySelector('#read')?.value||"not read";
+    const read = document.querySelector('#read')?.value||"not read yet";
 
     addBookToLibrary(crypto.randomUUID(),title, authur, pages, read);
 
@@ -87,6 +94,13 @@ function Book(id, title, author, pages, read) {
  this.read = read;
 }
 
+Book.prototype.toggleRead = function(){
+    if (this.read == "completed"){
+        this.read = "not read yet"
+    }else {
+        this.read = "completed"
+    }
+}
 
 addBookToLibrary(crypto.randomUUID(), "The Hobbit", "J.R.R Tolkien", 299, "not read yet");
 addBookToLibrary(crypto.randomUUID(), "The Republic", "Plato", 400, "completed")
