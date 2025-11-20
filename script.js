@@ -23,6 +23,7 @@ const formDialog = document.querySelector('#formDialog');
 const submitButton = document.querySelector('#bookForm');
 const bookList = document.querySelector('#list');
 
+
 const myLibrary = [];
 
 showDialog.addEventListener("click", ()=>{
@@ -32,8 +33,13 @@ showDialog.addEventListener("click", ()=>{
 function addBookToLibrary(id, title, author, pages, read) {
     // take params, create a book then store it in the array
     let newBook =  new Book(id, title, author, pages, read);
-    myLibrary.push(newBook)
-  
+    myLibrary.push(newBook);  
+  }
+
+  function deleteBook(id){
+    const index = myLibrary.findIndex(book => book.id === id);
+    myLibrary.splice(index, 1);
+    renderLibrary();
   }
 
 function renderLibrary(){
@@ -42,12 +48,20 @@ function renderLibrary(){
     myLibrary.forEach(book => {
         const li = document.createElement('li');
     
+        li.dataset.id = book.id;
+
         li.innerHTML = ` <div>Name: ${book.title}</div>
             <div>Author: ${book.author}</div>
             <div>Pages: ${book.pages}</div>
-            <div>Read: ${book.read}</div>`;
+            <div>Read: ${book.read}</div>
+            <button class="deleteBtn">delete</button>`;
 
-        bookList.appendChild(li);
+        bookList.appendChild(li);            
+
+         const deleteBtn = li.querySelector('.deleteBtn');
+        deleteBtn.addEventListener("click", () => {
+            deleteBook(book.id);
+        });
     });
 }  
 
