@@ -1,0 +1,29 @@
+body{
+    background-color: brown;
+}
+
+h1{
+    text-align: center;
+    color: white;
+}
+
+#showForm{
+    float: right;
+    padding: 10px;
+    cursor: pointer
+}
+
+ul > li{
+    background-color: chocolate;
+    padding: 30px;
+    margin: 10px;
+}
+
+#bookForm{
+    display: flex;
+    flex-direction: column;
+}
+
+.dialogBtns{
+    text-align: right;
+}
